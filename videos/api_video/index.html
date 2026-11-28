@@ -797,7 +797,7 @@
               <div id="w1-hero-halo" data-layout-ignore="true"></div>
               <div id="w1-hero-squash" data-layout-allow-overflow="true">
                 <div id="w1-hero-gun" class="puppet-rig waist-fade" data-layout-allow-overflow="true" style="left: 10px; top: -180px; width: 1060px; height: 1884px;">
-                  <img id="img-w1-gun" src="./assets/img/10_gun_point.webp" alt="الشخصية الرئيسية" style="filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.72));" />
+                  <img id="img-w1-gun" src="./assets/img/10_gun_point.webp" alt="الشخصية الرئيسية" />
                 </div>
                 <div id="w1-hero-thumbs" class="puppet-rig waist-fade" data-layout-allow-overflow="true" style="left: 10px; top: -120px; width: 1060px; height: 1884px;">
                   <img id="img-w1-thumbs" src="./assets/img/char_thumbs.webp" alt="أبسط" />
@@ -1274,23 +1274,13 @@
               </div>
             </div>
 
-            <!-- Stationary Minimalist B&W Paper Notes + Slide 7 3-Layer Paper Shadow (behind note!) -->
-            <div id="w3b-tape-general" class="w3b-el-wrap" style="position: absolute; left: 310px; top: 885px; width: 460px; height: 104px; border-radius: 10px 10px 26px 10px; z-index: 28;">
-              <div class="w3b-shadow-ground"></div>
-              <div class="w3b-shadow-far"></div>
-              <div class="w3b-shadow-near"></div>
-              <div class="sticky-note-3d" style="position: relative; z-index: 3; width: 100%; height: 100%; min-width: 0; padding: 16px 32px;">
-                <span class="sticky-note-text" style="font-size: 40px;">التطبيقات بشكل عام</span>
-              </div>
+            <!-- Stationary Plain Manuscript Text Labels (NO sticky-note box/card!) -->
+            <div id="w3b-tape-general" class="w3b-el-wrap" style="position: absolute; left: 240px; top: 878px; width: 600px; text-align: center; direction: rtl; font-size: 54px; font-weight: 900; line-height: 1.25; color: #09090b; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.45); white-space: nowrap; z-index: 28;">
+              التطبيقات بشكل عام
             </div>
 
-            <div id="w3b-tape-waiter" class="w3b-el-wrap" style="position: absolute; left: 310px; top: 885px; width: 460px; height: 104px; border-radius: 10px 10px 26px 10px; opacity: 0; z-index: 30;">
-              <div class="w3b-shadow-ground"></div>
-              <div class="w3b-shadow-far"></div>
-              <div class="w3b-shadow-near"></div>
-              <div class="sticky-note-3d" style="position: relative; z-index: 3; width: 100%; height: 100%; min-width: 0; padding: 16px 32px;">
-                <span class="sticky-note-text" style="font-size: 42px;">نرجع للنادل!</span>
-              </div>
+            <div id="w3b-tape-waiter" class="w3b-el-wrap" style="position: absolute; left: 240px; top: 878px; width: 600px; text-align: center; direction: rtl; font-size: 58px; font-weight: 900; line-height: 1.25; color: #09090b; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.45); white-space: nowrap; opacity: 0; z-index: 30;">
+              نرجع للنادل!
             </div>
 
             <!-- Stationary Official Apple Pay Upper-Right + Slide 7 3-Layer Paper Shadow -->
@@ -1887,9 +1877,43 @@
         return syncPhone3D;
       };
 
+      const WORLD_VISIBILITY = [
+        { el: document.getElementById("world-1"), s: 0, e: 5.46 },
+        { el: document.getElementById("world-2"), s: 5.34, e: 20.32 },
+        { el: document.getElementById("world-3"), s: 20.22, e: 31.32 },
+        { el: document.getElementById("world-4"), s: 31.22, e: 42.92 },
+        { el: document.getElementById("world-5"), s: 42.82, e: 50.0 },
+        { el: document.getElementById("w2-macro-overlay"), s: 19.40, e: 20.32 },
+        { el: document.getElementById("w3b-camera-viewport"), s: 23.25, e: 31.32 },
+      ];
+      let lastSyncState = "";
+      function syncWorlds(t) {
+        let mask = "";
+        for (let i = 0; i < WORLD_VISIBILITY.length; i++) {
+          const w = WORLD_VISIBILITY[i];
+          if (!w.el) continue;
+          const active = t >= w.s && t <= w.e;
+          mask += active ? "1" : "0";
+        }
+        if (mask === lastSyncState) return;
+        lastSyncState = mask;
+        for (let i = 0; i < WORLD_VISIBILITY.length; i++) {
+          const w = WORLD_VISIBILITY[i];
+          if (!w.el) continue;
+          w.el.style.visibility = mask[i] === "1" ? "visible" : "hidden";
+        }
+      }
+
       const tl = gsap.timeline({ paused: true });
       const syncPhone3D = initPhone3D();
-      tl.eventCallback("onUpdate", () => syncPhone3D(false));
+      tl.eventCallback("onUpdate", () => {
+        syncWorlds(tl.time());
+        syncPhone3D(false);
+      });
+      window.addEventListener("hf-seek", () => {
+        syncWorlds(tl.time());
+      });
+      syncWorlds(0);
       window.__syncPhone3D = syncPhone3D;
 
       // =========================================================
@@ -2243,8 +2267,9 @@
         .set("#w3b-camera-viewport", { opacity: 1 }, 23.367)
         .set("#w3b-camera-world", { x: 0, y: 0, scale: 1.05, rotation: 0 }, 23.367)
         .set("#w3b-swap-0", { opacity: 1, scale: 1.0 }, 23.367)
-        .set(["#w3b-swap-1", "#w3b-swap-2", "#w3b-swap-3", "#w3b-swap-4", "#w3b-tape-waiter", "#w3b-flork-courier", "#w3b-flork-card"], { opacity: 0 }, 23.367)
-        .set("#w3b-tape-general", { opacity: 1 }, 23.367)
+        .set(["#w3b-swap-1", "#w3b-swap-2", "#w3b-swap-3", "#w3b-swap-4", "#w3b-flork-courier", "#w3b-flork-card"], { opacity: 0 }, 23.367)
+        .set("#w3b-tape-general", { opacity: 0, y: 24, scale: 0.94 }, 23.367)
+        .set("#w3b-tape-waiter", { opacity: 0, y: 28, scale: 0.92 }, 23.367)
         .set("#w3b-pencil-e1", { strokeDashoffset: 1180 }, 23.367)
         .set("#w3b-pencil-e2", { strokeDashoffset: 1100 }, 23.367)
         .set(["#w3b-x-1", "#w3b-x-2"], { opacity: 1, strokeDashoffset: 580 }, 23.367)
@@ -2258,7 +2283,8 @@
 
       // Smooth camera settle + gentle push-in while icons stay stationary on paper
       tl.to("#w3b-camera-world", { scale: 1.0, duration: 0.24, ease: "power2.out" }, 23.367)
-        .to("#w3b-camera-world", { scale: 1.05, duration: 1.74, ease: "sine.inOut" }, 23.62);
+        .to("#w3b-camera-world", { scale: 1.05, duration: 1.74, ease: "sine.inOut" }, 23.62)
+        .to("#w3b-tape-general", { opacity: 1, y: 0, scale: 1.0, duration: 0.34, ease: "power3.out" }, 23.40);
 
       // In-Place App Swaps at Stationary Left Tile Slot (23.367s -> 25.38s):
       // 0: HungerStation (23.367s -> 23.633s)
@@ -2288,8 +2314,8 @@
         .to("#w3b-swap-4", { scale: 1.04, duration: 0.18, ease: "back.out(1.6)" }, 24.433)
         .to("#w3b-swap-4", { scale: 1.0, duration: 0.18, ease: "power2.out" }, 24.613);
 
-      // 25.38s -> 26.22s: Camera Pans UP-RIGHT onto Stationary Apple Pay + Pencil Circle (~2s draw)
-      tl.to("#w3b-tape-general", { opacity: 0, duration: 0.28, ease: "power2.out" }, 25.40)
+      // 25.38s -> 26.22s: Smooth fade-out of "التطبيقات بشكل عام" -> Camera Pans UP-RIGHT onto Apple Pay + Pencil Circle
+      tl.to("#w3b-tape-general", { opacity: 0, y: 16, scale: 0.95, duration: 0.24, ease: "power2.in" }, 25.28)
         .to("#w3b-camera-world", { x: -355, y: 160, scale: 1.02, rotation: -0.25, duration: 0.84, ease: "power2.inOut" }, 25.38)
         .to("#w3b-pencil-e1", { strokeDashoffset: 0, duration: 2.0, ease: "power2.inOut" }, 25.38)
         .to("#w3b-pencil-e2", { strokeDashoffset: 0, duration: 1.9, ease: "power2.inOut" }, 25.48);
@@ -2302,13 +2328,15 @@
       tl.to("#w3b-x-1", { strokeDashoffset: 0, duration: 0.24, ease: "power3.out" }, 26.52)
         .to("#w3b-x-2", { strokeDashoffset: 0, duration: 0.24, ease: "power3.out" }, 26.72);
 
-      // 28.18s -> 28.95s: Clear X -> Show Stationary "نرجع للنادل!" -> Camera Pans DOWN-LEFT onto Tamara
+      // 28.18s -> 28.95s: Clear X -> Camera Pans DOWN-LEFT onto Tamara -> Smooth reveal of "نرجع للنادل!"
       tl.to(["#w3b-x-1", "#w3b-x-2"], { opacity: 0, duration: 0.22 }, 28.12)
-        .set("#w3b-tape-waiter", { opacity: 1 }, 28.18)
-        .to("#w3b-camera-world", { x: 0, y: -15, scale: 1.03, rotation: 0.20, duration: 0.77, ease: "power2.inOut" }, 28.18);
+        .to("#w3b-camera-world", { x: 0, y: -15, scale: 1.03, rotation: 0.20, duration: 0.77, ease: "power2.inOut" }, 28.18)
+        .set("#w3b-tape-waiter", { opacity: 0, y: 28, scale: 0.92 }, 28.43)
+        .to("#w3b-tape-waiter", { opacity: 1, y: 0, scale: 1.0, duration: 0.40, ease: "power3.out" }, 28.45);
 
-      // 29.65s -> 30.25s: Camera Pans UP-RIGHT cleanly back onto Apple Pay -> Waiter & Card Florks + Green ✓!
-      tl.to("#w3b-camera-world", { x: -355, y: 160, scale: 1.02, rotation: -0.20, duration: 0.60, ease: "power2.inOut" }, 29.65);
+      // 29.65s -> 30.25s: Smoothly exit "نرجع للنادل!" -> Camera Pans UP-RIGHT back onto Apple Pay -> Waiter & Card Florks + Green ✓!
+      tl.to("#w3b-tape-waiter", { opacity: 0, y: 18, scale: 0.95, duration: 0.25, ease: "power2.in" }, 29.55)
+        .to("#w3b-camera-world", { x: -355, y: 160, scale: 1.02, rotation: -0.20, duration: 0.60, ease: "power2.inOut" }, 29.65);
 
       silkGlide("#w3b-flork-courier", 29.50, { fromX: -110, fromY: 22, toRot: -3.2, dur: 0.50 });
       silkGlide("#w3b-flork-card", 29.85, { fromX: 100, fromY: -16, toRot: 3.2, dur: 0.50 });
