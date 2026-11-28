@@ -377,68 +377,114 @@
         overflow: hidden;
       }
 
-      /* Deep Graph-Paper Desk: 3 parallax layers inside .scene-content + outer radial light overlays */
-      #w3b-board-stage {
-        position: absolute;
-        left: 1120px;
-        top: 0;
-        width: 2800px;
-        height: 1920px;
-        overflow: visible;
-        perspective: 1400px;
-        opacity: 0;
-      }
-
-      #w3b-board-stage .scene-content {
+      /* World 3B: Deck-Compliant 10-Layer Manuscript Viewport & Paper Shadow Recipe */
+      #w3b-camera-viewport {
         position: absolute;
         inset: 0;
-        overflow: visible;
-      }
-
-      .w3b-depth-layer {
-        position: absolute;
-        inset: 0;
-        overflow: visible;
-      }
-
-      #w3b-layer-bg { z-index: 5; will-change: transform; }
-      #w3b-layer-mid { pointer-events: none; }
-      #w3b-layer-fg { z-index: 44; pointer-events: none; will-change: transform; }
-
-      #w3b-blueprint-board {
-        position: absolute;
-        left: -1400px;
-        top: -900px;
-        width: 4600px;
-        height: 3500px;
-        background-color: #eceef1;
-        background-image:
-          linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(236, 238, 241, 0.10) 48%, rgba(161, 166, 176, 0.42) 100%),
-          linear-gradient(to right, rgba(15, 23, 42, 0.048) 1.5px, transparent 1.5px),
-          linear-gradient(to bottom, rgba(15, 23, 42, 0.048) 1.5px, transparent 1.5px),
-          linear-gradient(to right, rgba(15, 23, 42, 0.115) 2.2px, transparent 2.2px),
-          linear-gradient(to bottom, rgba(15, 23, 42, 0.115) 2.2px, transparent 2.2px);
-        background-size: 100% 100%, 44px 44px, 44px 44px, 220px 220px, 220px 220px;
-        transform: rotateX(3.5deg);
-        will-change: transform, opacity;
-      }
-
-      .w3b-light-overlay {
-        position: absolute;
-        left: -1200px;
-        top: -700px;
-        width: 4200px;
-        height: 3200px;
+        overflow: hidden;
         pointer-events: none;
-        z-index: 55;
+        opacity: 0;
+        z-index: 115;
+        background: #000000;
       }
 
-      #w3b-light-tl {
-        background: radial-gradient(ellipse 56% 48% at 24% 22%, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.14) 45%, transparent 74%);
+      #w3b-graded-frame {
+        position: absolute;
+        left: 0;
+        top: 170px;
+        width: 1080px;
+        height: 1580px;
+        overflow: hidden;
+        contain: layout paint;
+        filter: url(#w3b-grade);
       }
 
-      #w3b-light-br {
-        background: radial-gradient(ellipse 62% 54% at 84% 84%, rgba(24, 24, 30, 0.24) 0%, rgba(63, 63, 70, 0.08) 46%, transparent 76%);
+      .w3b-cam-plane {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1580px;
+        transform-origin: 540px 790px;
+        overflow: visible;
+        will-change: transform;
+      }
+
+      #w3b-camera-paper { z-index: 1; }
+      #w3b-light-glow {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 5;
+        pointer-events: none;
+      }
+      #w3b-camera-elements { z-index: 6; }
+      #w3b-grain-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 8;
+        pointer-events: none;
+      }
+      #w3b-vignette-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9;
+        pointer-events: none;
+      }
+
+      .w3b-letterbox-bar {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        height: 170px;
+        background: #000000;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      #w3b-camera-elements .app-tile-3d,
+      #w3b-camera-elements .sticky-note-3d {
+        box-shadow: none;
+      }
+
+      .w3b-shadow-ground {
+        position: absolute;
+        left: 22.5%;
+        width: 55%;
+        bottom: -14px;
+        height: 11%;
+        border-radius: 50%;
+        background: #000000;
+        filter: blur(30px);
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
+      .w3b-shadow-far {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #000000;
+        transform: translate(34px, 70px) scale(1.07);
+        filter: blur(30px);
+        opacity: 0.28;
+        pointer-events: none;
+      }
+
+      .w3b-shadow-near {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #000000;
+        transform: translate(12px, 45px);
+        filter: blur(12px);
+        opacity: 0.40;
+        pointer-events: none;
       }
 
       /* =========================================================
@@ -857,10 +903,10 @@
               <img id="img-stop" src="./assets/img/sticker_stop.webp" alt="ممنوع دخول المطبخ" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
             </div>
 
-            <!-- In-Place Frosted Veil & Crisp "صح؟" over Blurred Scene (11.20s -> 12.22s!) -->
-            <div id="w2-sah-veil" data-layout-ignore="true" style="position: absolute; left: 1100px; top: -400px; width: 2400px; height: 2800px; background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.68) 0%, rgba(244,245,248,0.52) 100%); opacity: 0; pointer-events: none; z-index: 49;"></div>
-            <div id="w2-sah-stamp" data-layout-allow-overflow="true" data-layout-allow-overlap="true" style="position: absolute; left: 1810px; top: 720px; width: 600px; text-align: center; opacity: 0; z-index: 54; will-change: transform, opacity, filter;">
-              <span style="font-size: 164px; font-weight: 900; color: #09090b; text-shadow: 0 0 34px rgba(255,255,255,0.96), 0 12px 28px rgba(0,0,0,0.16);">صح؟</span>
+            <!-- In-Place Soft Focus Veil & Crisp "صح؟" over Lightly Blurred Scene -->
+            <div id="w2-sah-veil" data-layout-ignore="true" style="position: absolute; left: 1100px; top: -400px; width: 2400px; height: 2800px; background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.28) 0%, rgba(244,245,248,0.16) 100%); opacity: 0; pointer-events: none; z-index: 49;"></div>
+            <div id="w2-sah-stamp" data-layout-allow-overflow="true" data-layout-allow-overlap="true" style="position: absolute; left: 1810px; top: 720px; width: 600px; text-align: center; opacity: 0; z-index: 54; will-change: transform, opacity;">
+              <span style="font-size: 164px; font-weight: 900; color: #09090b; text-shadow: 0 0 28px rgba(255,255,255,0.92), 0 10px 24px rgba(0,0,0,0.14);">صح؟</span>
             </div>
 
             <!-- Waiter Flork Hero Foreground — Well-Proportioned + Locked Order Paper & Burger! -->
@@ -913,99 +959,7 @@
               </div>
             </div>
 
-            <!-- Part 3B (x = 1120 .. 3580): Perspective Graph-Paper Desk [23.37s -> 31.27s] -->
-            <div id="w3b-board-stage" data-layout-allow-overflow="true">
-              <div class="scene-content" data-layout-allow-overflow="true">
-                <!-- DEPTH LAYER 1: Slower Background (Graph Paper + Hand-Drawn Double-Stroke Gray Circles) -->
-                <div id="w3b-layer-bg" class="w3b-depth-layer" data-layout-allow-overflow="true">
-                  <div id="w3b-blueprint-board" data-layout-allow-overflow="true">
-                    <svg style="position: absolute; left: 1710px; top: 960px; opacity: 0.22; pointer-events: none;" width="330" height="330" viewBox="0 0 330 330" fill="none">
-                      <path d="M 164 38 C 242 34 294 94 292 168 C 290 242 232 292 162 290 C 86 288 38 232 42 162 C 45 96 98 41 168 38" stroke="#52525b" stroke-width="5.5" stroke-linecap="round"/>
-                      <path d="M 168 46 C 238 45 286 101 284 166 C 282 234 226 283 160 282 C 92 280 49 226 51 160 C 53 98 106 48 164 46" stroke="#71717a" stroke-width="2.2" stroke-dasharray="42 14" stroke-linecap="round"/>
-                    </svg>
-                    <svg style="position: absolute; left: 2110px; top: 820px; opacity: 0.24; pointer-events: none;" width="410" height="410" viewBox="0 0 410 410" fill="none">
-                      <path d="M 205 32 C 306 28 380 108 376 206 C 372 308 298 378 202 374 C 102 370 30 296 34 202 C 38 112 110 36 208 32" stroke="#3f3f46" stroke-width="6" stroke-linecap="round"/>
-                      <path d="M 200 42 C 296 42 368 116 364 204 C 360 298 292 365 204 362 C 110 360 44 290 46 204 C 48 118 116 42 200 42" stroke="#71717a" stroke-width="2.4" stroke-dasharray="56 18" stroke-linecap="round"/>
-                    </svg>
-                    <svg style="position: absolute; left: 2430px; top: 1025px; opacity: 0.28; pointer-events: none;" width="460" height="460" viewBox="0 0 420 420" fill="none">
-                      <path d="M 210 36 C 312 34 388 112 384 212 C 380 314 304 386 208 382 C 106 378 36 302 38 206 C 40 112 118 38 214 36" stroke="#3f3f46" stroke-width="6.5" stroke-linecap="round"/>
-                      <path d="M 206 46 C 302 46 376 122 372 210 C 368 306 296 372 208 370 C 114 368 48 296 50 208 C 52 120 120 46 206 46" stroke="#71717a" stroke-width="2.5" stroke-dasharray="34 14" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- DEPTH LAYER 2: Crisp 410px App Tiles Centered Inside Margins -->
-                <div id="w3b-layer-mid" class="w3b-depth-layer" data-layout-allow-overflow="true">
-                  <div id="w3b-swap-0" data-layout-ignore="true" class="app-tile-3d" style="left: 335px; top: 530px; width: 410px; height: 410px; border: 5px solid #09090b; border-radius: 70px; z-index: 21; opacity: 0;">
-                    <img class="app-tile-full" src="./assets/img/app_hungerstation.jpg" alt="هنقرستيشن HungerStation" />
-                    <div class="app-tile-sheen" data-layout-ignore="true"></div>
-                  </div>
-
-                  <div id="w3b-swap-1" class="app-tile-3d app-tile-light" style="left: 335px; top: 530px; width: 410px; height: 410px; padding: 60px; border: 5px solid #09090b; border-radius: 70px; z-index: 22; opacity: 0;">
-                    <img src="./assets/img/google_maps.svg" alt="Google Maps" style="width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2;" />
-                    <div class="app-tile-sheen" data-layout-ignore="true"></div>
-                  </div>
-
-                  <div id="w3b-swap-2" data-layout-ignore="true" class="app-tile-3d" style="left: 335px; top: 530px; width: 410px; height: 410px; border: 5px solid #09090b; border-radius: 70px; z-index: 23; opacity: 0;">
-                    <img class="app-tile-full" src="./assets/img/app_salla.jpg" alt="سلة Salla" />
-                    <div class="app-tile-sheen" data-layout-ignore="true"></div>
-                  </div>
-
-                  <div id="w3b-swap-3" data-layout-ignore="true" class="app-tile-3d app-tile-light" style="left: 335px; top: 530px; width: 410px; height: 410px; border: 5px solid #09090b; border-radius: 70px; z-index: 24; opacity: 0;">
-                    <img class="app-tile-full" src="./assets/img/app_absher.jpg" alt="أبشر Absher" />
-                    <div class="app-tile-sheen" data-layout-ignore="true"></div>
-                  </div>
-
-                  <div id="w3b-swap-4" data-layout-allow-overflow="true" class="app-tile-3d" style="left: 335px; top: 530px; width: 410px; height: 410px; border: 5px solid #09090b; border-radius: 70px; z-index: 25; opacity: 0;">
-                    <img class="app-tile-full" src="./assets/img/app_tamara.jpg" alt="تمارا Tamara" />
-                    <div class="app-tile-sheen" data-layout-ignore="true"></div>
-                  </div>
-
-                  <!-- Minimalist Black & White Paper Notes (No yellow, no tape flaps!) -->
-                  <div id="w3b-tape-general" class="sticky-note-3d" style="position: absolute; left: 335px; top: 1000px; z-index: 36;">
-                    <span class="sticky-note-text">التطبيقات بشكل عام</span>
-                  </div>
-
-                  <div id="w3b-tape-waiter" class="sticky-note-3d" style="position: absolute; left: 340px; top: 995px; opacity: 0; z-index: 38;">
-                    <span class="sticky-note-text">نرجع للنادل!</span>
-                  </div>
-
-                  <!-- Target Secure Tile: Official Apple Pay UPPER-RIGHT (Zero Right-Edge Clipping!) -->
-                  <div id="w3b-hero-apple" data-layout-allow-overflow="true" class="app-tile-3d app-tile-dark" style="left: 940px; top: 240px; width: 390px; height: 390px; border: 5px solid #09090b; border-radius: 68px; z-index: 24;">
-                    <img src="./assets/img/apple_pay_white.svg" alt="Apple Pay" style="width: 280px; height: auto; object-fit: contain; position: relative; z-index: 2;" />
-                    <div class="app-tile-sheen" data-layout-ignore="true"></div>
-                    <div class="light-sweep" id="w3b-apple-sweep" data-layout-ignore="true"></div>
-                  </div>
-
-                  <!-- Painterly Red X & Emerald Checkmark Centered Over Apple Pay -->
-                  <svg style="position: absolute; left: 885px; top: 185px; pointer-events: none; z-index: 32; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.30));" width="500" height="500" viewBox="0 0 470 440" fill="none">
-                    <path id="w3b-x-1" d="M 45 48 C 145 148 315 290 428 394" stroke="#dc2626" stroke-width="38" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580"/>
-                    <path id="w3b-x-2" d="M 422 44 C 312 158 148 296 42 392" stroke="#dc2626" stroke-width="38" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580"/>
-                    <path id="w3b-check-halo" d="M 45 255 L 145 355 L 355 115" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="500" stroke-dashoffset="500"/>
-                    <path id="w3b-check" d="M 45 255 L 145 355 L 355 115" stroke="#16a34a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="500" stroke-dashoffset="500"/>
-                  </svg>
-
-                  <!-- Larger Courier Waiter Flork holding Burger & Card Flork beside Apple Pay -->
-                  <div id="w3b-flork-courier" data-layout-ignore="true" class="flork-rig" style="left: 645px; top: 280px; width: 285px; height: 285px; opacity: 0; z-index: 35;">
-                    <img id="img-w3-run" src="./assets/img/flork_run.webp" alt="النادل الوسيط" />
-                    <img src="./assets/img/burger.webp" alt="" style="position: absolute; right: -14px; top: 106px; width: 108px; height: 108px; object-fit: contain;" />
-                  </div>
-                  <div id="w3b-flork-card" data-layout-ignore="true" class="flork-rig" style="left: 1110px; top: 645px; width: 255px; height: 255px; opacity: 0; z-index: 35;">
-                    <img id="img-w3-card" src="./assets/img/flork_card.webp" alt="الطلب" />
-                  </div>
-                </div>
-
-                <!-- DEPTH LAYER 3 -->
-                <div id="w3b-layer-fg" class="w3b-depth-layer" data-layout-ignore="true">
-                  <svg style="position: absolute; left: 1560px; top: -40px; opacity: 0.22; filter: blur(3.4px);" width="340" height="340" viewBox="0 0 340 340" fill="none">
-                    <path d="M 170 28 C 254 26 312 88 310 170 C 308 252 248 312 170 310 C 90 308 28 248 30 170 C 32 90 92 30 170 28" stroke="#18181b" stroke-width="8" stroke-linecap="round"/>
-                  </svg>
-                </div>
-              </div>
-
-              <div id="w3b-light-tl" class="w3b-light-overlay" data-layout-ignore="true"></div>
-              <div id="w3b-light-br" class="w3b-light-overlay" data-layout-ignore="true"></div>
-            </div>
+            <!-- Part 3B renders in #w3b-camera-viewport with full 10-layer SVG filter & letterbox stack -->
           </div>
 
           <!-- =========================================================
@@ -1188,25 +1142,18 @@
               <div id="w5-sub-2" style="text-align: center; font-size: 80px; font-weight: 900; color: #ffffff; text-shadow: 0 0 28px rgba(255,255,255,0.40), 0 10px 26px rgba(0,0,0,0.85); opacity: 0;">تفاصيل الثاني</div>
             </div>
 
-            <!-- Beat 3 (47.33s -> 48.47s): Centered Vertically (y: 547..1742px) -->
+            <!-- Beat 3 (47.33s -> 49.74s): Final Pointing Character holds cleanly until end -->
             <div id="w5-char-point-you" class="puppet-rig waist-fade" data-layout-allow-overflow="true" style="left: -130px; top: -640px; width: 1340px; height: 2382px; opacity: 0; z-index: 30;">
               <img id="img-w5-point-you" src="./assets/img/char_point_you.webp" alt="الشخصية تشير إليك" />
-            </div>
-
-            <!-- Beat 4 (48.47s -> 49.74s): Clean Centered Waist-Up Character Outro (NO Desk, NO Laptop!) -->
-            <div id="w5-desk-outro" data-layout-allow-overflow="true" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; z-index: 34;">
-              <div class="puppet-rig" data-layout-allow-overflow="true" style="left: 116px; top: 210px; width: 1080px; height: 1920px; -webkit-mask-image: linear-gradient(to bottom, #000000 54%, rgba(0, 0, 0, 0) 72%); mask-image: linear-gradient(to bottom, #000000 54%, rgba(0, 0, 0, 0) 72%);">
-                <img src="./assets/img/char_talk.webp" alt="لشروحات تقنية أكثر" />
-              </div>
             </div>
           </div>
 
         </div>
       </div>
 
-      <!-- In-Place Viewport Frosted-Blur Character Overlay ("بسيطة صح؟" at exact camera stop!) -->
+      <!-- In-Place Viewport Light Soft-Blur Character Overlay ("بسيطة صح؟" at exact camera stop!) -->
       <div id="w2-macro-overlay" class="clip" data-start="5.40" data-duration="14.87" data-layout-allow-overflow="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 120;">
-        <div id="w2-macro-veil" data-layout-ignore="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.62) 0%, rgba(244,245,248,0.48) 100%); opacity: 0;"></div>
+        <div id="w2-macro-veil" data-layout-ignore="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.28) 0%, rgba(244,245,248,0.16) 100%); opacity: 0;"></div>
         <div id="w2-simple-word-1" style="position: absolute; left: 80px; right: 80px; top: 380px; text-align: center; font-size: 132px; font-weight: 900; color: #09090b; text-shadow: 0 0 30px rgba(255,255,255,0.95); opacity: 0; z-index: 65;">
           بسيطة
         </div>
@@ -1216,6 +1163,186 @@
         <div id="w2-char-macro" class="puppet-rig waist-fade" data-layout-allow-overflow="true" style="left: -20px; top: -110px; width: 1080px; height: 1920px; z-index: 62;">
           <img id="img-w2-thumbs" src="./assets/img/char_thumbs.webp" alt="بسيطة صح" />
         </div>
+      </div>
+
+      <!-- WORLD 3B MANUSCRIPT COMPOSITE: Exact 10-Layer SVG Filter, Grid, Pencil Circle, Shadows & Letterbox -->
+      <div id="w3b-camera-viewport" class="clip" data-start="20.27" data-duration="11.00" data-layout-allow-overflow="true">
+        <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+          <defs>
+            <!-- Final Grade Filter (Layers 1 -> 8 once): Gaussian 0.6 -> Saturate 0.62 -> Contrast 1.06 / -0.03 -->
+            <filter id="w3b-grade" filterUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="0.6" />
+              <feColorMatrix type="saturate" values="0.62" />
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="1.06" intercept="-0.03" />
+                <feFuncG type="linear" slope="1.06" intercept="-0.03" />
+                <feFuncB type="linear" slope="1.06" intercept="-0.03" />
+              </feComponentTransfer>
+            </filter>
+
+            <!-- Layer 2: Random Paper Tile (baseFrequency .012, 2 octaves, seed 21) -->
+            <filter id="w3b-paper-tile" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="21" result="t" />
+              <feColorMatrix in="t" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
+            </filter>
+
+            <!-- Layer 3: 96px Grid Pattern at origin (20, 30), dark #6e6e6e .28 w2 + light white .35 +3px w2 -->
+            <pattern id="w3b-grid-pattern" x="20" y="30" width="96" height="96" patternUnits="userSpaceOnUse">
+              <path d="M 96 3 L 3 3 L 3 96" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+              <path d="M 96 0 L 0 0 L 0 96" fill="none" stroke="#6e6e6e" stroke-opacity="0.28" stroke-width="2" />
+            </pattern>
+
+            <!-- Layer 4: Aged Stains (baseFrequency .003 .004, 4 octaves, seed 8, gray spots, aged 1.0) -->
+            <filter id="w3b-aged-stains" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.003 0.004" numOctaves="4" seed="8" result="n" />
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.38  0 0 0 0 0.38  0 0 0 0 0.36  0.55 0 0 0 -0.18" />
+            </filter>
+
+            <!-- Layer 6: Pencil Tremor (.03 + scale 7) -->
+            <filter id="w3b-pencil-tremor" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="7" />
+            </filter>
+
+            <!-- Layer 7: Animated Camera Grain (.95, 3 octaves, seed changes every 2-3 frames) -->
+            <filter id="w3b-grain" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence id="w3b-grain-turb" type="fractalNoise" baseFrequency="0.95" numOctaves="3" seed="3" />
+              <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.25  0 0 0 0 0.25  1.4 0 0 0 -0.45" />
+            </filter>
+          </defs>
+        </svg>
+
+        <!-- Single Composite Container Wrapped by Layer 9 (#w3b-grade) -->
+        <div id="w3b-graded-frame" data-layout-allow-overflow="true">
+          <!-- Layers 1..4: Paper Sheet (Camera Transform Plane A) -->
+          <div id="w3b-camera-paper" class="w3b-cam-plane" data-layout-allow-overflow="true">
+            <div style="position: absolute; left: -800px; top: -220px; width: 3600px; height: 2100px; background: linear-gradient(180deg, #d9d9d6 0%, #e6e6e3 45%, #e2e2df 78%, #d0d0cd 100%);">
+              <svg width="3600" height="2100" viewBox="0 0 3600 2100" style="position: absolute; inset: 0; display: block;">
+                <rect width="3600" height="2100" filter="url(#w3b-paper-tile)" opacity="0.16" style="mix-blend-mode: multiply;" />
+                <rect width="3600" height="2100" fill="url(#w3b-grid-pattern)" />
+                <rect width="3600" height="2100" filter="url(#w3b-aged-stains)" opacity="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Layer 5: Focal Light Glow at (50%, 42%), radius .6, white .55 -> 0 under Elements -->
+          <svg id="w3b-light-glow" data-layout-ignore="true" width="1080" height="1580" viewBox="0 0 1080 1580" preserveAspectRatio="none">
+            <defs>
+              <radialGradient id="w3b-glow-grad" cx="0.5" cy="0.42" r="0.6">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1080" height="1580" fill="url(#w3b-glow-grad)" />
+          </svg>
+
+          <!-- Layers 6 & Elements: Stationary on Paper (Camera Transform Plane B, synced 1:1 with Plane A) -->
+          <div id="w3b-camera-elements" class="w3b-cam-plane" data-layout-allow-overflow="true">
+            <!-- Layer 6: Pencil-Drawn Double Ellipse centered on Apple Pay (1195, 285 -> (840, 615) in frame when panned) -->
+            <svg id="w3b-pencil-svg" data-layout-ignore="true" style="position: absolute; left: 925px; top: 15px; pointer-events: none; z-index: 10;" width="540" height="540" viewBox="0 0 540 540" fill="none">
+              <g stroke="#6a6a6a" opacity="0.6" filter="url(#w3b-pencil-tremor)">
+                <ellipse id="w3b-pencil-e1" cx="270" cy="270" rx="196" ry="208" transform="rotate(-24 270 270)" stroke-width="3" stroke-dasharray="1180 1400" stroke-dashoffset="1180" stroke-linecap="round" />
+                <ellipse id="w3b-pencil-e2" cx="270" cy="270" rx="198" ry="204" transform="rotate(14 270 270)" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="1100 1400" stroke-dashoffset="1100" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <!-- Stationary App Tile Slot (Left Station) + Slide 7 3-Layer Paper Shadow -->
+            <div class="w3b-el-wrap" style="left: 345px; top: 430px; width: 390px; height: 390px; border-radius: 68px; z-index: 20;">
+              <div class="w3b-shadow-ground"></div>
+              <div class="w3b-shadow-far"></div>
+              <div class="w3b-shadow-near"></div>
+
+              <div id="w3b-swap-0" data-layout-ignore="true" class="app-tile-3d" style="inset: 0; border: 4.5px solid #09090b; border-radius: 68px; opacity: 0;">
+                <img class="app-tile-full" src="./assets/img/app_hungerstation.jpg" alt="هنقرستيشن HungerStation" />
+                <div class="app-tile-sheen"></div>
+              </div>
+
+              <div id="w3b-swap-1" class="app-tile-3d app-tile-light" style="inset: 0; padding: 56px; border: 4.5px solid #09090b; border-radius: 68px; opacity: 0;">
+                <img src="./assets/img/google_maps.svg" alt="Google Maps" style="width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2;" />
+                <div class="app-tile-sheen"></div>
+              </div>
+
+              <div id="w3b-swap-2" data-layout-ignore="true" class="app-tile-3d" style="inset: 0; border: 4.5px solid #09090b; border-radius: 68px; opacity: 0;">
+                <img class="app-tile-full" src="./assets/img/app_salla.jpg" alt="سلة Salla" />
+                <div class="app-tile-sheen"></div>
+              </div>
+
+              <div id="w3b-swap-3" data-layout-ignore="true" class="app-tile-3d app-tile-light" style="inset: 0; border: 4.5px solid #09090b; border-radius: 68px; opacity: 0;">
+                <img class="app-tile-full" src="./assets/img/app_absher.jpg" alt="أبشر Absher" />
+                <div class="app-tile-sheen"></div>
+              </div>
+
+              <div id="w3b-swap-4" data-layout-allow-overflow="true" class="app-tile-3d" style="inset: 0; border: 4.5px solid #09090b; border-radius: 68px; opacity: 0;">
+                <img class="app-tile-full" src="./assets/img/app_tamara.jpg" alt="تمارا Tamara" />
+                <div class="app-tile-sheen"></div>
+              </div>
+            </div>
+
+            <!-- Stationary Minimalist B&W Paper Notes + Slide 7 3-Layer Paper Shadow -->
+            <div id="w3b-tape-general" class="sticky-note-3d" style="position: absolute; left: 335px; top: 885px; width: 410px; z-index: 28;">
+              <div class="w3b-shadow-ground"></div>
+              <div class="w3b-shadow-far"></div>
+              <div class="w3b-shadow-near"></div>
+              <span class="sticky-note-text" style="position: relative; z-index: 3;">التطبيقات بشكل عام</span>
+            </div>
+
+            <div id="w3b-tape-waiter" class="sticky-note-3d" style="position: absolute; left: 335px; top: 885px; width: 410px; opacity: 0; z-index: 30;">
+              <div class="w3b-shadow-ground"></div>
+              <div class="w3b-shadow-far"></div>
+              <div class="w3b-shadow-near"></div>
+              <span class="sticky-note-text" style="position: relative; z-index: 3;">نرجع للنادل!</span>
+            </div>
+
+            <!-- Stationary Official Apple Pay Upper-Right + Slide 7 3-Layer Paper Shadow -->
+            <div class="w3b-el-wrap" style="left: 1020px; top: 110px; width: 350px; height: 350px; border-radius: 64px; z-index: 22;">
+              <div class="w3b-shadow-ground"></div>
+              <div class="w3b-shadow-far"></div>
+              <div class="w3b-shadow-near"></div>
+              <div id="w3b-hero-apple" data-layout-allow-overflow="true" class="app-tile-3d app-tile-dark" style="inset: 0; border: 4.5px solid #09090b; border-radius: 64px;">
+                <img src="./assets/img/apple_pay_white.svg" alt="Apple Pay" style="width: 255px; height: auto; object-fit: contain; position: relative; z-index: 2;" />
+                <div class="app-tile-sheen" data-layout-ignore="true"></div>
+                <div class="light-sweep" id="w3b-apple-sweep" data-layout-ignore="true"></div>
+              </div>
+            </div>
+
+            <!-- Red X & Emerald Checkmark Centered Over Stationary Apple Pay -->
+            <svg style="position: absolute; left: 960px; top: 50px; pointer-events: none; z-index: 32; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.28));" width="470" height="470" viewBox="0 0 470 440" fill="none">
+              <path id="w3b-x-1" d="M 45 48 C 145 148 315 290 428 394" stroke="#dc2626" stroke-width="38" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580" />
+              <path id="w3b-x-2" d="M 422 44 C 312 158 148 296 42 392" stroke="#dc2626" stroke-width="38" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580" />
+              <path id="w3b-check-halo" d="M 45 255 L 145 355 L 355 115" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="500" stroke-dashoffset="500" />
+              <path id="w3b-check" d="M 45 255 L 145 355 L 355 115" stroke="#16a34a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="500" stroke-dashoffset="500" />
+            </svg>
+
+            <!-- Waiter & Card Florks beside Apple Pay (multiply blend on gray manuscript paper) -->
+            <div id="w3b-flork-courier" data-layout-ignore="true" class="flork-rig" style="left: 730px; top: 155px; width: 265px; height: 265px; opacity: 0; z-index: 35;">
+              <img id="img-w3-run" src="./assets/img/flork_run.webp" alt="النادل الوسيط" />
+              <img src="./assets/img/burger.webp" alt="" style="position: absolute; right: -12px; top: 96px; width: 98px; height: 98px; object-fit: contain;" />
+            </div>
+            <div id="w3b-flork-card" data-layout-ignore="true" class="flork-rig" style="left: 1160px; top: 495px; width: 245px; height: 245px; opacity: 0; z-index: 35;">
+              <img id="img-w3-card" src="./assets/img/flork_card.webp" alt="الطلب" />
+            </div>
+          </div>
+
+          <!-- Layer 7: Animated Film Grain above Elements (opacity .62) -->
+          <svg id="w3b-grain-layer" data-layout-ignore="true" width="1080" height="1580" viewBox="0 0 1080 1580">
+            <rect width="1080" height="1580" filter="url(#w3b-grain)" opacity="0.62" />
+          </svg>
+
+          <!-- Layer 8: Vignette above Grain (radius .75, transparent to 50%, black .71 at edge) -->
+          <svg id="w3b-vignette-layer" data-layout-ignore="true" width="1080" height="1580" viewBox="0 0 1080 1580" preserveAspectRatio="none">
+            <defs>
+              <radialGradient id="w3b-vig-grad" cx="0.5" cy="0.5" r="0.75">
+                <stop offset="50%" stop-color="#000000" stop-opacity="0" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.71" />
+              </radialGradient>
+            </defs>
+            <rect width="1080" height="1580" fill="url(#w3b-vig-grad)" />
+          </svg>
+        </div>
+
+        <!-- Layer 10: Pure Black Top & Bottom Letterbox Bars OUTSIDE Filter -->
+        <div id="w3b-bar-top" class="w3b-letterbox-bar" style="top: 0;" data-layout-ignore="true"></div>
+        <div id="w3b-bar-bot" class="w3b-letterbox-bar" style="bottom: 0;" data-layout-ignore="true"></div>
       </div>
 
       <!-- =========================================================
@@ -2002,27 +2129,26 @@
       cardTiltIn("#w2-stop-sticker", 8.94, { fromRotY: -20, fromRotX: 7, toRotZ: -2.2, dur: 0.58 });
       tl.to("#camera-rig", { scale: 1.11, rotation: -0.7, duration: 1.70, ease: "sine.inOut" }, 9.48);
 
-      // 11.16s -> 12.24s: In-Place Frosted Blur + "صح؟", then Smooth Blur-Out before Panorama Zoom-Out!
+      // 10.92s -> 12.16s: Smooth Early Soft-Focus Pull + "صح؟", then Silky De-Blur before Panorama Zoom-Out!
       tl.set(["#w2-bg-stage", "#w2-stop-sticker"], { filter: "blur(0px)" }, 0)
         .set("#w2-sah-veil", { opacity: 0 }, 0)
-        .to("#w2-bg-stage", { filter: "blur(18px)", opacity: 0.42, duration: 0.24, ease: "power2.out" }, 11.16)
-        .to("#w2-stop-sticker", { filter: "blur(16px)", opacity: 0.26, scale: 0.94, duration: 0.24, ease: "power2.out" }, 11.16)
-        .to("#w2-sah-veil", { opacity: 1, duration: 0.22, ease: "power2.out" }, 11.16)
-        .to("#hf-vignette", { opacity: 0.24, duration: 0.22 }, 11.16)
-        .set("#w2-sah-stamp", { opacity: 0, scale: 0.84, y: 20, filter: "blur(6px)" }, 11.16)
-        .to("#w2-sah-stamp", { opacity: 1, scale: 1.0, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 11.18)
-        .to("#w2-sah-stamp", { scale: 1.05, duration: 0.54, ease: "sine.inOut" }, 11.42)
-        // Smooth exit of "صح؟" + stop sticker BEFORE panorama zooms out
-        .to("#w2-sah-stamp", { opacity: 0, scale: 0.90, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 11.96)
-        .to("#w2-stop-sticker", { opacity: 0, scale: 0.86, duration: 0.22, ease: "power2.in" }, 11.96)
-        .to("#w2-sah-veil", { opacity: 0, duration: 0.24, ease: "power2.out" }, 12.02)
-        .to("#w2-bg-stage", { filter: "blur(0px)", opacity: 1, duration: 0.30, ease: "power2.out" }, 12.04);
+        .to("#w2-bg-stage", { filter: "blur(5.5px)", opacity: 0.78, duration: 0.38, ease: "sine.inOut" }, 10.92)
+        .to("#w2-stop-sticker", { filter: "blur(4.5px)", opacity: 0.68, scale: 0.97, duration: 0.38, ease: "sine.inOut" }, 10.92)
+        .to("#w2-sah-veil", { opacity: 1, duration: 0.36, ease: "sine.inOut" }, 10.92)
+        .to("#hf-vignette", { opacity: 0.24, duration: 0.36, ease: "sine.inOut" }, 10.92)
+        .set("#w2-sah-stamp", { opacity: 0, scale: 0.92, y: 22 }, 10.94)
+        .to("#w2-sah-stamp", { opacity: 1, scale: 1.0, y: 0, duration: 0.36, ease: "power2.out" }, 10.96)
+        .to("#w2-sah-stamp", { scale: 1.04, duration: 0.44, ease: "sine.inOut" }, 11.32)
+        // Smooth exit & de-blur completed cleanly BEFORE panorama zoom-out starts
+        .to("#w2-sah-stamp", { opacity: 0, y: -18, scale: 0.96, duration: 0.34, ease: "sine.inOut" }, 11.76)
+        .to("#w2-stop-sticker", { opacity: 0, scale: 0.92, duration: 0.34, ease: "sine.inOut" }, 11.76)
+        .to("#w2-sah-veil", { opacity: 0, duration: 0.34, ease: "sine.inOut" }, 11.78)
+        .to("#w2-bg-stage", { filter: "blur(0px)", opacity: 1, duration: 0.36, ease: "sine.inOut" }, 11.78);
 
-      // 12.20s -> 14.767s: Smooth Whip-Pan Zoom-Out into Clean Panorama (everything cleared cleanly!)
-      whipPanStreak(12.20, 0.26);
-      tl.to("#camera-rig", { scale: 0.45, rotation: 0, duration: 0.52, ease: "power3.out" }, 12.20)
-        .to("#spatial-world", { x: -2010, y: 0, duration: 0.52, ease: "power3.out" }, 12.20)
-        .to("#camera-rig", { scale: 0.48, duration: 2.02, ease: "sine.inOut" }, 12.72);
+      // 12.16s -> 14.767s: Silky Continuous Zoom-Out into Clean Panorama (NO abrupt whip flash!)
+      tl.to("#camera-rig", { scale: 0.45, rotation: 0, duration: 0.68, ease: "power2.inOut" }, 12.16)
+        .to("#spatial-world", { x: -2010, y: 0, duration: 0.68, ease: "power2.inOut" }, 12.16)
+        .to("#camera-rig", { scale: 0.48, duration: 1.90, ease: "sine.inOut" }, 12.84);
 
       tl.to(["#w2-q-left", "#w2-q-right"], { opacity: 1, duration: 0.22 }, 12.35)
         .to("#w2-q-left", { y: -18, duration: 0.45, ease: "sine.inOut" }, 12.60)
@@ -2066,14 +2192,14 @@
         .to("#w2-bg-stage", { opacity: 1, duration: 0.38 }, 18.38)
         .to("#w2-food-dome", { x: -160, y: 18, scale: 0.78, opacity: 0, duration: 0.24, ease: "power2.in" }, 19.12);
 
-      // 19.45s -> 20.267s: REPEAT SAME FROSTED BLUR IN-PLACE AT EXACT CAMERA STOP + Character + "بسيطة" -> "صح؟"!
+      // 19.45s -> 20.267s: LIGHT SOFT-BLUR IN-PLACE AT EXACT CAMERA STOP + Character + "بسيطة" -> "صح؟"!
       tl.set("#w2-waiter-rig", { filter: "blur(0px)" }, 0)
         .set("#w2-macro-overlay", { opacity: 0 }, 0)
-        .to("#w2-bg-stage", { filter: "blur(18px)", opacity: 0.42, duration: 0.24, ease: "power2.out" }, 19.45)
-        .to("#w2-waiter-rig", { filter: "blur(16px)", opacity: 0.28, duration: 0.24, ease: "power2.out" }, 19.45)
+        .to("#w2-bg-stage", { filter: "blur(5.5px)", opacity: 0.78, duration: 0.28, ease: "sine.inOut" }, 19.45)
+        .to("#w2-waiter-rig", { filter: "blur(4.5px)", opacity: 0.68, duration: 0.28, ease: "sine.inOut" }, 19.45)
         .set("#w2-macro-overlay", { opacity: 1 }, 19.45)
         .set("#w2-macro-veil", { opacity: 0 }, 19.45)
-        .to("#w2-macro-veil", { opacity: 1, duration: 0.24, ease: "power2.out" }, 19.45)
+        .to("#w2-macro-veil", { opacity: 1, duration: 0.28, ease: "sine.inOut" }, 19.45)
         .set("#w2-char-macro", { opacity: 0, y: 110, scale: 0.95, rotation: 1.0 }, 19.45)
         .to("#w2-char-macro", { opacity: 1, y: 0, scale: 1.0, duration: 0.26, ease: "power3.out" }, 19.46)
         .set("#w2-simple-word-1", { opacity: 0, scale: 0.92, y: 16 }, 19.45)
@@ -2109,86 +2235,76 @@
         .set("#w3a-tile-br", { opacity: 0, x: -35, y: -20 }, 21.65)
         .to("#w3a-tile-br", { opacity: 0.88, x: 30, y: 28, duration: 1.40, ease: "power2.out" }, 21.68);
 
-      // 3B (23.367s -> 31.267s): ZERO-GAP cut directly onto Blueprint Desk with Icon 0 ALREADY visible!
-      tl.set("#w3a-stage", { opacity: 0 }, 23.367)
-        .set("#spatial-world", { x: -5120, y: 100 }, 23.367)
-        .set("#camera-rig", { scale: 1.02, rotation: 0 }, 23.367)
-        .set("#w3b-layer-bg", { x: 0, y: 0 }, 23.367)
-        .set("#w3b-layer-fg", { x: 0, y: 0 }, 23.367)
-        .set("#w3b-board-stage", { opacity: 1, y: 0 }, 23.367)
-        .set("#w3b-swap-0", { opacity: 1, scale: 1.0 }, 23.367)
-        .set("#hf-vignette", { opacity: 0.34 }, 23.367);
+      // 3B (23.367s -> 31.267s): Deck-Compliant 10-Layer Manuscript — Stationary Icons, Moving Camera!
+      tl.set("#w3b-camera-viewport", { opacity: 0 }, 0)
+        .set(["#post-halation", "#grain-overlay"], { opacity: 1 }, 0)
+        .set("#w3a-stage", { opacity: 0 }, 23.367)
+        .set("#w3b-camera-viewport", { opacity: 1 }, 23.367)
+        .set(["#w3b-camera-paper", "#w3b-camera-elements"], { x: 0, y: 0, scale: 1.0, rotation: 0 }, 23.367)
+        .set("#w3b-swap-0", { opacity: 1 }, 23.367)
+        .set(["#w3b-swap-1", "#w3b-swap-2", "#w3b-swap-3", "#w3b-swap-4", "#w3b-tape-waiter"], { opacity: 0 }, 23.367)
+        .set("#w3b-tape-general", { opacity: 1 }, 23.367)
+        .set("#w3b-pencil-e1", { strokeDashoffset: 1180 }, 23.367)
+        .set("#w3b-pencil-e2", { strokeDashoffset: 1100 }, 23.367)
+        .set(["#hf-vignette", "#post-halation", "#grain-overlay"], { opacity: 0 }, 23.367);
 
-      addStickyWind("#w3b-tape-general", 23.367, 25.48, -1.8);
-      tl.to("#camera-rig", { scale: 1.06, duration: 1.96, ease: "sine.inOut" }, 23.40);
+      // Animate Grain Seed every ~2.4 frames (0.08s deterministic steps)
+      for (let gt = 23.367, stepIdx = 0; gt < 31.267; gt += 0.08, stepIdx++) {
+        tl.set("#w3b-grain-turb", { attr: { seed: (stepIdx % 31) + 1 } }, gt);
+      }
 
-      // Exact millisecond swaps matching 3.mp4:
+      // Camera gentle push-in while icons stay 100% stationary on the paper
+      tl.to(["#w3b-camera-paper", "#w3b-camera-elements"], { scale: 1.045, duration: 1.98, ease: "sine.inOut" }, 23.38);
+
+      // In-Place App Swaps at Stationary Left Tile Slot (23.367s -> 25.38s):
       // 0: HungerStation (23.367s -> 23.633s)
-      tl.to("#w3b-swap-0", { scale: 1.04, duration: 0.14, ease: "power2.out" }, 23.37)
-        .set("#w3b-swap-0", { opacity: 0 }, 23.633);
+      tl.set("#w3b-swap-0", { opacity: 0 }, 23.633);
 
       // 1: Google Maps (23.633s -> 23.900s)
-      tl.set("#w3b-swap-1", { opacity: 1, scale: 0.86 }, 23.633)
-        .to("#w3b-swap-1", { scale: 1.04, duration: 0.12, ease: "power3.out" }, 23.633)
-        .to("#w3b-swap-1", { scale: 1.0, duration: 0.13, ease: "power2.out" }, 23.753)
+      tl.set("#w3b-swap-1", { opacity: 1 }, 23.633)
         .set("#w3b-swap-1", { opacity: 0 }, 23.90);
 
       // 2: Salla (23.900s -> 24.167s)
-      tl.set("#w3b-swap-2", { opacity: 1, scale: 0.84 }, 23.90)
-        .to("#w3b-swap-2", { scale: 1.05, duration: 0.12, ease: "back.out(1.7)" }, 23.90)
-        .to("#w3b-swap-2", { scale: 1.0, duration: 0.13, ease: "power2.out" }, 24.02)
+      tl.set("#w3b-swap-2", { opacity: 1 }, 23.90)
         .set("#w3b-swap-2", { opacity: 0 }, 24.167);
 
       // 3: Absher (24.167s -> 24.433s)
-      tl.set("#w3b-swap-3", { opacity: 1, scale: 0.84 }, 24.167)
-        .to("#w3b-swap-3", { scale: 1.05, duration: 0.12, ease: "back.out(1.7)" }, 24.167)
-        .to("#w3b-swap-3", { scale: 1.0, duration: 0.13, ease: "power2.out" }, 24.287)
+      tl.set("#w3b-swap-3", { opacity: 1 }, 24.167)
         .set("#w3b-swap-3", { opacity: 0 }, 24.433);
 
-      // 4: Tamara (24.433s onwards)
-      tl.set("#w3b-swap-4", { opacity: 1, scale: 0.84 }, 24.433)
-        .to("#w3b-swap-4", { scale: 1.05, duration: 0.18, ease: "back.out(1.7)" }, 24.433)
-        .to("#w3b-swap-4", { scale: 1.0, duration: 0.18, ease: "power2.out" }, 24.613);
+      // 4: Tamara (anchors stationary at Left Station from 24.433s onward!)
+      tl.set("#w3b-swap-4", { opacity: 1 }, 24.433);
 
-      // 25.38s -> 26.22s: Pan UP-RIGHT to Apple Pay (Zero right-edge clipping; Tamara stays visible bottom-left)
-      tl.to("#w3b-tape-general", { opacity: 0, duration: 0.30, ease: "power2.out" }, 25.44)
-        .to("#spatial-world", { x: -5680, y: 460, duration: 0.84, ease: "power2.inOut" }, 25.38)
-        .to("#w3b-layer-bg", { x: 135, y: -90, duration: 0.84, ease: "power2.inOut" }, 25.38)
-        .to("#w3b-layer-fg", { x: -175, y: 118, duration: 0.84, ease: "power2.inOut" }, 25.38)
-        .to("#camera-rig", { scale: 1.04, rotation: -0.30, duration: 0.84, ease: "power2.inOut" }, 25.38);
+      // 25.38s -> 26.22s: Camera Pans UP-RIGHT onto Stationary Apple Pay + Pencil Circle (~2s draw)
+      tl.to("#w3b-tape-general", { opacity: 0, duration: 0.28, ease: "power2.out" }, 25.40)
+        .to(["#w3b-camera-paper", "#w3b-camera-elements"], { x: -355, y: 160, scale: 1.02, rotation: -0.25, duration: 0.84, ease: "power2.inOut" }, 25.38)
+        .to("#w3b-pencil-e1", { strokeDashoffset: 0, duration: 2.0, ease: "power2.inOut" }, 25.38)
+        .to("#w3b-pencil-e2", { strokeDashoffset: 0, duration: 1.9, ease: "power2.inOut" }, 25.48);
 
       tl.set("#w3b-apple-sweep", { x: -240 }, 25.85)
         .to("#w3b-apple-sweep", { x: 760, duration: 0.56, ease: "power2.inOut" }, 26.05);
 
-      // 26.52s: Bold Red X slashes right across Apple Pay
-      tl.to("#hf-vignette", { opacity: 0.48, duration: 0.36 }, 26.46)
-        .to("#camera-rig", { scale: 1.08, rotation: -0.45, duration: 0.68, ease: "power2.out" }, 26.50);
+      // 26.52s: Bold Red X slashes right across Apple Pay while Camera pushes softly
+      tl.to(["#w3b-camera-paper", "#w3b-camera-elements"], { scale: 1.06, rotation: -0.40, duration: 0.72, ease: "power2.out" }, 26.50);
       tl.to("#w3b-x-1", { strokeDashoffset: 0, duration: 0.24, ease: "power3.out" }, 26.52)
         .to("#w3b-x-2", { strokeDashoffset: 0, duration: 0.24, ease: "power3.out" }, 26.72);
 
-      // 28.18s -> 28.95s: Clear X -> Show "نرجع للنادل!" -> Pan DOWN-LEFT onto Tamara
+      // 28.18s -> 28.95s: Clear X -> Show Stationary "نرجع للنادل!" -> Camera Pans DOWN-LEFT onto Tamara
       tl.to(["#w3b-x-1", "#w3b-x-2"], { opacity: 0, duration: 0.22 }, 28.12)
         .set("#w3b-tape-waiter", { opacity: 1 }, 28.18)
-        .to("#hf-vignette", { opacity: 0.34, duration: 0.36 }, 28.18)
-        .to("#spatial-world", { x: -5120, y: 120, duration: 0.77, ease: "power2.inOut" }, 28.18)
-        .to("#w3b-layer-bg", { x: 42, y: -20, duration: 0.77, ease: "power2.inOut" }, 28.18)
-        .to("#w3b-layer-fg", { x: -56, y: 28, duration: 0.77, ease: "power2.inOut" }, 28.18)
-        .to("#camera-rig", { scale: 1.06, rotation: 0.20, duration: 0.77, ease: "power2.inOut" }, 28.18);
+        .to(["#w3b-camera-paper", "#w3b-camera-elements"], { x: 0, y: -15, scale: 1.03, rotation: 0.20, duration: 0.77, ease: "power2.inOut" }, 28.18);
 
-      addStickyWind("#w3b-tape-waiter", 28.18, 29.75, 1.6);
+      // 29.65s -> 30.25s: Camera Pans UP-RIGHT cleanly back onto Apple Pay -> Waiter & Card Florks + Green ✓!
+      tl.to(["#w3b-camera-paper", "#w3b-camera-elements"], { x: -355, y: 160, scale: 1.02, rotation: -0.20, duration: 0.60, ease: "power2.inOut" }, 29.65);
 
-      // 29.65s -> 30.25s: Pan UP-RIGHT cleanly back onto Apple Pay -> Waiter & Card Florks + Green ✓!
-      tl.to("#spatial-world", { x: -5680, y: 460, duration: 0.60, ease: "power2.inOut" }, 29.65)
-        .to("#w3b-layer-bg", { x: 135, y: -90, duration: 0.60, ease: "power2.inOut" }, 29.65)
-        .to("#w3b-layer-fg", { x: -175, y: 118, duration: 0.60, ease: "power2.inOut" }, 29.65)
-        .to("#camera-rig", { scale: 1.04, rotation: -0.25, duration: 0.60, ease: "power2.inOut" }, 29.65);
-
-      silkGlide("#w3b-flork-courier", 29.50, { fromX: -120, fromY: 26, toRot: -3.5, dur: 0.50 });
-      silkGlide("#w3b-flork-card", 29.85, { fromX: 110, fromY: -18, toRot: 3.5, dur: 0.50 });
+      silkGlide("#w3b-flork-courier", 29.50, { fromX: -110, fromY: 22, toRot: -3.2, dur: 0.50 });
+      silkGlide("#w3b-flork-card", 29.85, { fromX: 100, fromY: -16, toRot: 3.2, dur: 0.50 });
       tl.to(["#w3b-check-halo", "#w3b-check"], { strokeDashoffset: 0, duration: 0.42, ease: "power3.out" }, 30.40);
 
-      // Sealed Dark Curtain Dissolve into Act 4 at exact cut (31.267s)
+      // Sealed Dark Curtain Dissolve into Act 4 at exact cut (31.267s) & restore global post overlays
       curtainDissolve(31.267, { tone: "dark", inDur: 0.12, outDur: 0.18 });
+      tl.set("#w3b-camera-viewport", { opacity: 0 }, 31.267)
+        .set(["#post-halation", "#grain-overlay"], { opacity: 1 }, 31.267);
 
       // =========================================================
       // ACT 4: 3D PHONE + CLEAN TILES -> CENTERED TABBY STAGE (31.267s -> 42.867s)
@@ -2374,20 +2490,14 @@
         .to("#w5-sub-2", { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 46.26)
         .to(["#w5-sub-1", "#w5-sub-2"], { opacity: 0, duration: 0.16, ease: "power2.in" }, 47.17);
 
-      // 47.333s -> 48.467s: Subtle Flash cut to Centered Pointing Hero
+      // 47.333s -> 49.740s: Subtle Flash cut to Centered Pointing Hero — holds cleanly until video end!
       retinalFlash(47.333, 0.55);
       tl.set("#w5-bridge-stage", { opacity: 0 }, 47.333)
         .set("#camera-rig", { scale: 1.0, rotation: 0 }, 47.333)
-        .to("#camera-rig", { scale: 1.045, rotation: -0.22, duration: 1.12, ease: "sine.inOut" }, 47.34)
+        .to("#camera-rig", { scale: 1.06, rotation: -0.24, duration: 2.38, ease: "sine.inOut" }, 47.34)
         .set("#w5-char-point-you", { opacity: 1, y: 90 }, 47.333)
-        .to("#w5-char-point-you", { y: 0, duration: 0.38, ease: "power3.out" }, 47.333);
-      addPendulumSway("#w5-char-point-you", 47.34, 48.46, 1.8, 1.1, 1.1);
-
-      // 48.467s -> 49.740s: Clean cut to Centered Waist-Up Character Outro (NO Desk!)
-      tl.set("#w5-char-point-you", { opacity: 0 }, 48.467)
-        .set("#camera-rig", { scale: 1.0, rotation: 0 }, 48.467)
-        .set("#w5-desk-outro", { opacity: 1, scale: 1.0, y: 40 }, 48.467)
-        .to("#w5-desk-outro", { scale: 1.04, y: 0, duration: 1.26, ease: "power2.out" }, 48.47);
+        .to("#w5-char-point-you", { y: 0, duration: 0.42, ease: "power3.out" }, 47.333);
+      addPendulumSway("#w5-char-point-you", 47.34, 49.72, 1.8, 1.0, 1.4);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
