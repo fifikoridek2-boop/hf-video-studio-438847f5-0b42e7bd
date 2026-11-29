@@ -258,6 +258,12 @@
         will-change: transform, opacity;
       }
 
+      .w5-word {
+        display: inline-block;
+        white-space: nowrap;
+        will-change: transform, opacity;
+      }
+
       #w1-hero-halo {
         position: absolute;
         left: 70px;
@@ -1136,8 +1142,16 @@
 
             <!-- Normal Smooth Subtitle Reveal below Bridge -->
             <div id="w5-macro-words" data-layout-allow-overflow="true" style="position: absolute; left: 40px; right: 40px; top: 1020px; display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; z-index: 38;">
-              <div id="w5-sub-1" style="text-align: center; font-size: 76px; font-weight: 900; color: #ffffff; text-shadow: 0 0 28px rgba(255,255,255,0.40), 0 10px 26px rgba(0,0,0,0.85); opacity: 0;">بدون ما يشوف أحد</div>
-              <div id="w5-sub-2" style="text-align: center; font-size: 80px; font-weight: 900; color: #ffffff; text-shadow: 0 0 28px rgba(255,255,255,0.40), 0 10px 26px rgba(0,0,0,0.85); opacity: 0;">تفاصيل الثاني</div>
+              <div id="w5-sub-1" dir="rtl" style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: baseline; justify-content: center; gap: 22px; font-size: 76px; font-weight: 900; color: #ffffff; text-shadow: 0 0 28px rgba(255,255,255,0.40), 0 10px 26px rgba(0,0,0,0.85);">
+                <span id="w5-w0" class="w5-word">بدون</span>
+                <span id="w5-w1" class="w5-word">ما</span>
+                <span id="w5-w2" class="w5-word">يشوف</span>
+                <span id="w5-w3" class="w5-word">أحد</span>
+              </div>
+              <div id="w5-sub-2" dir="rtl" style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: baseline; justify-content: center; gap: 24px; font-size: 82px; font-weight: 900; color: #ffffff; text-shadow: 0 0 28px rgba(255,255,255,0.40), 0 10px 26px rgba(0,0,0,0.85);">
+                <span id="w5-w4" class="w5-word">تفاصيل</span>
+                <span id="w5-w5" class="w5-word">الثاني</span>
+              </div>
             </div>
 
             <!-- Beat 3 (47.33s -> 49.74s): Final Pointing Character holds cleanly until end -->
@@ -2500,10 +2514,16 @@
       curtainDissolve(42.867, { tone: "dark", inDur: 0.12, outDur: 0.18 });
 
       // =========================================================
-      // ACT 5: DEEP OBSIDIAN BRIDGE -> 1.42x PUNCH ZOOM -> POINTING & DESK OUTRO (42.867s -> 49.74s)
+      // ACT 5: DEEP OBSIDIAN BRIDGE -> FRAMED BLUR & WORD SYNC -> POINTING OUTRO (42.867s -> 49.74s)
       // =========================================================
+      const w5WordEls = ["#w5-w0", "#w5-w1", "#w5-w2", "#w5-w3", "#w5-w4", "#w5-w5"];
+
       tl.set("#spatial-world", { x: -10200, y: 0 }, 42.867)
         .set("#camera-rig", { scale: 1.0, rotation: 0 }, 42.867)
+        .set("#w5-dark-bg", { opacity: 1, filter: "blur(0px)" }, 42.867)
+        .set("#w5-bridge-stage", { filter: "blur(0px)" }, 42.867)
+        .set("#w5-macro-words", { opacity: 1 }, 42.867)
+        .set(w5WordEls, { opacity: 0, x: -72, y: 48, scale: 0.96 }, 42.867)
         .to("#hf-vignette", { opacity: 0.44, duration: 0.36 }, 42.88);
 
       animateDarkWaves("#w5-wave-a", "#w5-wave-b", 42.87, 49.74);
@@ -2512,10 +2532,13 @@
       silkScaleIn("#w5-title-intro", 42.88, { fromScale: 0.86, toRot: 0, dur: 0.44 });
       tl.set("#w5-title-intro", { opacity: 0 }, 44.333);
 
-      // 44.333s -> 47.333s: Glowing Bridge enters smoothly + gentle continuous drift + normal subtitle lines
-      tl.set("#w5-bridge-stage", { opacity: 0, scale: 0.94, y: 0 }, 44.32)
+      // 44.333s -> 47.333s: Glowing Bridge enters smoothly + gentle drift
+      tl.set("#w5-bridge-stage", { opacity: 0, scale: 0.94, y: 0, filter: "blur(0px)" }, 44.32)
+        .set("#w5-dark-bg", { opacity: 1, filter: "blur(0px)" }, 44.32)
+        .set("#w5-macro-words", { opacity: 1 }, 44.32)
+        .set(w5WordEls, { opacity: 0, x: -72, y: 48, scale: 0.96 }, 44.32)
         .to("#w5-bridge-stage", { opacity: 1, scale: 1.0, duration: 0.44, ease: "power2.out" }, 44.333)
-        .to("#w5-bridge-stage", { scale: 1.10, y: -18, duration: 2.50, ease: "sine.inOut" }, 44.78);
+        .to("#w5-bridge-stage", { scale: 1.10, y: -18, duration: 1.24, ease: "sine.inOut" }, 44.78);
 
       tl.set("#w5-node-l", { opacity: 0, x: -65 }, 44.32)
         .to("#w5-node-l", { opacity: 1, x: 0, duration: 0.48, ease: "power2.out" }, 44.34)
@@ -2524,16 +2547,34 @@
         .set("#w5-bridge-core", { opacity: 0, scaleX: 0.82 }, 44.32)
         .to("#w5-bridge-core", { opacity: 1, scaleX: 1.0, duration: 0.52, ease: "power2.out" }, 44.36);
 
-      // Normal smooth caption entrance ("بدون ما يشوف أحد / تفاصيل الثاني")
-      tl.set("#w5-sub-1", { opacity: 0, y: 18 }, 45.38)
-        .to("#w5-sub-1", { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 45.40)
-        .set("#w5-sub-2", { opacity: 0, y: 18 }, 46.24)
-        .to("#w5-sub-2", { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 46.26)
-        .to(["#w5-sub-1", "#w5-sub-2"], { opacity: 0, duration: 0.16, ease: "power2.in" }, 47.17);
+      // 45.58s -> 47.333s: Blur background scene elements + Framed zoom to sentence boundary + Word-by-word sync
+      tl.to("#w5-bridge-stage", { filter: "blur(16px)", opacity: 0.42, duration: 0.38, ease: "power2.out" }, 45.58)
+        .to("#w5-dark-bg", { filter: "blur(6px)", opacity: 0.72, duration: 0.38, ease: "power2.out" }, 45.58)
+        .to("#spatial-world", { y: -155, duration: 0.46, ease: "power3.out" }, 45.58)
+        .to("#camera-rig", { scale: 1.25, rotation: 0, duration: 0.46, ease: "power3.out" }, 45.58)
+        .to("#camera-rig", { scale: 1.28, duration: 1.26, ease: "sine.inOut" }, 46.04);
+
+      const w5Words = [
+        { sel: "#w5-w0", at: 45.66, dur: 0.34 },
+        { sel: "#w5-w1", at: 45.95, dur: 0.32 },
+        { sel: "#w5-w2", at: 46.16, dur: 0.34 },
+        { sel: "#w5-w3", at: 46.40, dur: 0.30 },
+        { sel: "#w5-w4", at: 46.58, dur: 0.36 },
+        { sel: "#w5-w5", at: 47.00, dur: 0.28 },
+      ];
+      w5Words.forEach((w) => {
+        tl.to(w.sel, { x: 0, y: 0, scale: 1.0, duration: w.dur, ease: "power4.out" }, w.at)
+          .to(w.sel, { opacity: 1, duration: Math.min(0.24, w.dur * 0.74), ease: "power2.out" }, w.at);
+      });
+
+      tl.to("#w5-macro-words", { opacity: 0, duration: 0.10, ease: "power2.in" }, 47.23);
 
       // 47.333s -> 49.740s: Subtle Flash cut to Centered Pointing Hero — holds cleanly until video end!
       retinalFlash(47.333, 0.55);
-      tl.set("#w5-bridge-stage", { opacity: 0 }, 47.333)
+      tl.set("#w5-bridge-stage", { opacity: 0, filter: "blur(0px)" }, 47.333)
+        .set("#w5-dark-bg", { opacity: 1, filter: "blur(0px)" }, 47.333)
+        .set("#w5-macro-words", { opacity: 0 }, 47.333)
+        .set("#spatial-world", { x: -10200, y: 0 }, 47.333)
         .set("#camera-rig", { scale: 1.0, rotation: 0 }, 47.333)
         .to("#camera-rig", { scale: 1.06, rotation: -0.24, duration: 2.38, ease: "sine.inOut" }, 47.34)
         .set("#w5-char-point-you", { opacity: 1, y: 90 }, 47.333)
