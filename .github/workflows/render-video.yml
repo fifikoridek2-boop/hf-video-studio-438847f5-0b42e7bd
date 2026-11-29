@@ -88,6 +88,38 @@ jobs:
             --no-browser-gpu
           ls -lh "renders/${VIDEO_ID}.mp4"
 
+      - name: ضغط الفيديو مع الحفاظ التام على الجودة (FFmpeg x264)
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          INPUT_MP4="renders/${VIDEO_ID}.mp4"
+          COMP_MP4="renders/${VIDEO_ID}.compressed.mp4"
+          ORIG_BYTES=$(stat -c%s "${INPUT_MP4}")
+          echo "Original size: ${ORIG_BYTES} bytes"
+          ffmpeg -y -i "${INPUT_MP4}" \
+            -map 0:v:0 -map 0:a? \
+            -c:v libx264 \
+            -preset veryslow \
+            -crf 17 \
+            -profile:v high \
+            -level:v 4.2 \
+            -pix_fmt yuv420p \
+            -x264-params "aq-mode=3:deblock=-1,-1:bframes=8:ref=5" \
+            -movflags +faststart \
+            -c:a copy \
+            "${COMP_MP4}"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 "${COMP_MP4}"
+          COMP_BYTES=$(stat -c%s "${COMP_MP4}")
+          echo "Compressed size: ${COMP_BYTES} bytes"
+          if [ "${COMP_BYTES}" -gt 0 ] && [ "${COMP_BYTES}" -lt "${ORIG_BYTES}" ]; then
+            mv "${COMP_MP4}" "${INPUT_MP4}"
+            echo "Applied compressed MP4 (${ORIG_BYTES} -> ${COMP_BYTES} bytes)"
+          else
+            rm -f "${COMP_MP4}"
+            echo "Kept original MP4 (${ORIG_BYTES} bytes)"
+          fi
+          ls -lh "${INPUT_MP4}"
+
       - name: حفظ نسخة احتياطية من الفيديو
         uses: actions/upload-artifact@v4
         with:
